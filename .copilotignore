@@ -1,0 +1,8 @@
+# Fichiers que Copilot ne doit pas lire ni indexer
+dist/
+node_modules/
+coverage/
+playwright-report/
+test-results/
+*.pdf
+Archives/
