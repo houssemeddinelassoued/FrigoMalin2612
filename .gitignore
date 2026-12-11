@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Secrets et données de test (lab 3.2 : .copilotignore ne suffit pas seul)
+.env
+.env.*
+exports/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -28,3 +33,6 @@ dist-ssr
 test-results
 playwright-report
 blob-report
+
+# Worktrees locales
+.worktrees/
