@@ -84,8 +84,10 @@ export function generateSeedProducts(today: Date = new Date()): StockItem[] {
 
 /** Remplit la table avec les produits de test, uniquement si elle est vide. */
 export async function seedIfEmpty(): Promise<void> {
-  const count = await db.stock.count();
-  if (count === 0) {
-    await db.stock.bulkAdd(generateSeedProducts());
-  }
+  await db.transaction('rw', db.stock, async () => {
+    const count = await db.stock.count();
+    if (count === 0) {
+      await db.stock.bulkAdd(generateSeedProducts());
+    }
+  });
 }
