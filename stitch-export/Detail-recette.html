@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Détail recette — FrigoMalin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="navigation.css">
+  <style>
+    :root{font-family:"Plus Jakarta Sans",sans-serif;color:#1b1c1a;background:#fbf9f5;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0}button,a{font:inherit}button{cursor:pointer}
+    .screen{max-width:390px;min-height:100vh;margin:auto;padding:16px 20px 112px}
+    header{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+    header a{display:grid;place-items:center;min-width:44px;min-height:44px;border-radius:50%;color:#316342;text-decoration:none}
+    h1{font-size:21px;margin:0}h2{font-size:24px;margin:8px 0}h3{font-size:18px;margin:0 0 10px}
+    p{line-height:1.5;margin:6px 0}.muted{color:#555f58;font-size:14px}
+    .hero,.card{background:#fff;border:1px solid #e4e2de;border-radius:18px;margin-bottom:16px;overflow:hidden}
+    .hero-art{height:150px;background:linear-gradient(135deg,#dce9d9,#f2dfc9);display:grid;place-items:center;font-size:56px}
+    .hero-copy,.card{padding:16px}.badge{display:inline-block;border-radius:999px;background:#ffdad4;color:#862217;padding:6px 10px;font-size:12px;font-weight:600}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:8px}.stepper{display:flex;align-items:center;gap:10px}
+    .stepper button{min-width:44px;min-height:44px;border:1px solid #c1c9bf;border-radius:12px;background:#f5f3ef;color:#316342}
+    .ingredient{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid #e4e2de}
+    .available{color:#1e5031}.missing{background:#f5f3ef;border-radius:12px;padding:12px}
+    .step{padding:12px;border-radius:12px;background:#fff;border:1px solid #e4e2de;margin:8px 0}
+    .primary,.secondary{width:100%;min-height:48px;border:0;border-radius:12px;margin-top:8px;font-weight:700}
+    .primary{background:#4a7c59;color:#fff}.secondary{background:#e1ffe5;color:#1e5031}
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <header><a href="Recettes.html" aria-label="Retour aux recettes">←</a><h1>Détail recette</h1></header>
+    <section class="hero">
+      <div class="hero-art" role="img" aria-label="Gratin de courgettes et poulet">🥘</div>
+      <div class="hero-copy">
+        <span class="badge">Utilise 2 produits bientôt périmés</span>
+        <h2>Gratin de courgettes et poulet</h2>
+        <p class="muted">35 min</p>
+      </div>
+    </section>
+    <section class="card">
+      <div class="row"><div><p class="muted">Portions</p><strong id="portions">2 personnes</strong></div><div class="stepper"><button type="button" aria-label="Diminuer les portions" id="minus">−</button><button type="button" aria-label="Augmenter les portions" id="plus">+</button></div></div>
+    </section>
+    <section class="card" aria-labelledby="ingredients">
+      <h3 id="ingredients">Ingrédients</h3>
+      <p class="available"><strong>Dans mon frigo</strong></p>
+      <div class="ingredient"><span>Courgettes</span><span>2 pièces</span></div>
+      <div class="ingredient"><span>Poulet</span><span>300 g</span></div>
+      <div class="ingredient"><span>Crème fraîche</span><span>20 cl</span></div>
+      <div class="missing"><strong>À acheter</strong><div class="ingredient"><span>Fromage râpé</span><span>150 g</span></div></div>
+    </section>
+    <section aria-labelledby="preparation">
+      <h3 id="preparation">Préparation</h3>
+      <p class="step">1. Couper les courgettes en rondelles et le poulet en dés.</p>
+      <p class="step">2. Faire revenir le tout avec la crème pendant 10 min.</p>
+      <p class="step">3. Verser dans un plat, ajouter le fromage et gratiner 20 min à 200 °C.</p>
+    </section>
+    <button class="primary" type="button" id="add-missing">Ajouter les ingrédients manquants aux courses (1)</button>
+    <a class="secondary" href="Recettes.html" style="display:grid;place-items:center;text-decoration:none">Retour aux recettes</a>
+  </main>
+  <nav aria-label="Navigation principale" class="stitch-nav">
+    <div class="stitch-nav-grid">
+      <a class="stitch-nav-link" href="Accueil.html"><span class="material-symbols-outlined" aria-hidden="true">home</span><span>Accueil</span></a>
+      <a class="stitch-nav-link" href="Frigo.html"><span class="material-symbols-outlined" aria-hidden="true">kitchen</span><span>Frigo</span></a>
+      <a class="stitch-nav-add" href="Ajouter-un-produit.html" aria-label="Ajouter un produit"><span class="material-symbols-outlined" aria-hidden="true">add</span></a>
+      <a class="stitch-nav-link" href="Recettes.html" aria-current="page"><span class="material-symbols-outlined" aria-hidden="true" style="font-variation-settings:'FILL' 1">menu_book</span><span>Recettes</span></a>
+      <a class="stitch-nav-link" href="Liste-de-courses.html"><span class="material-symbols-outlined" aria-hidden="true">shopping_basket</span><span>Courses</span></a>
+    </div>
+  </nav>
+  <script>
+    let servingCount = 2;
+    document.getElementById('minus').addEventListener('click', () => {
+      servingCount = Math.max(1, servingCount - 1);
+      document.getElementById('portions').textContent = `${servingCount} personne${servingCount > 1 ? 's' : ''}`;
+    });
+    document.getElementById('plus').addEventListener('click', () => {
+      servingCount = Math.min(12, servingCount + 1);
+      document.getElementById('portions').textContent = `${servingCount} personne${servingCount > 1 ? 's' : ''}`;
+    });
+    document.getElementById('add-missing').addEventListener('click', (event) => {
+      event.currentTarget.textContent = 'Ajouté aux courses';
+    });
+  </script>
+</body>
+</html>

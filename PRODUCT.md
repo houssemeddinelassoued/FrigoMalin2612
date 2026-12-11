@@ -111,7 +111,7 @@ Ces fonctionnalités sont **explicitement exclues** du périmètre actuel :
 
 ## Stack technique envisagée
 
-- **Frontend mobile** : React Native (iOS + Android)
+- **Frontend** : React + TypeScript, application web installable (PWA), conformément à l'ADR-0002
 - **Backend** : Node.js / Express
 - **Base de données** : PostgreSQL + Redis (cache)
 - **API externe** : Open Food Facts (données produits & codes-barres)

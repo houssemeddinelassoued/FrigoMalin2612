@@ -1,0 +1,85 @@
+name: Tester et publier sur GitHub Pages
+
+# Publication sur https://<compte>.github.io/FrigoMalin2612/ (base Vite : /FrigoMalin2612/).
+# Les pull requests lancent seulement les vérifications ; seul un push sur main publie.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Une seule publication à la fois ; une publication en cours n'est jamais interrompue.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build (lint → tests → build → E2E)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tests unitaires
+        run: npm test
+
+      # `npm run build` = `tsc -b` puis `vite build` : le typage est vérifié ici.
+      - name: Build
+        run: npm run build
+
+      - name: Installer Chromium pour Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Tests E2E
+        run: npm run test:e2e
+
+      # Le service worker n'existe qu'en build de production : test hors ligne à part.
+      - name: Tests PWA (hors ligne)
+        run: npm run test:pwa
+
+      - name: Conserver les traces Playwright en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: test-results/
+          if-no-files-found: ignore
+
+      # dist/ a été produit par l'étape Build ; on ne le publie que sur main.
+      - name: Préparer l'artefact Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Déployer
+    # Jamais atteint si un test échoue : `needs` bloque la publication.
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

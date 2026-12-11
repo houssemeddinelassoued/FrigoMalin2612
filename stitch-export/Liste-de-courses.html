@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mes courses — FrigoMalin</title>
+<link rel="stylesheet" href="navigation.css"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error-container": "#93000a",
+            "on-secondary-fixed-variant": "#862217",
+            "outline-variant": "#c1c9bf",
+            "tertiary-fixed": "#baefc7",
+            "inverse-primary": "#9dd3aa",
+            "primary-fixed": "#b9efc5",
+            "surface-container-low": "#f5f3ef",
+            "secondary-fixed": "#ffdad4",
+            "tertiary-fixed-dim": "#9fd3ac",
+            "outline": "#717971",
+            "primary-fixed-dim": "#9dd3aa",
+            "surface-container-highest": "#e4e2de",
+            "on-secondary-fixed": "#410000",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "surface-dim": "#dbdad6",
+            "on-secondary-container": "#73140b",
+            "on-tertiary-container": "#e2ffe7",
+            "on-secondary": "#ffffff",
+            "on-primary-container": "#e1ffe5",
+            "inverse-on-surface": "#f2f0ed",
+            "on-surface": "#1b1c1a",
+            "surface": "#fbf9f5",
+            "inverse-surface": "#30312e",
+            "on-primary-fixed": "#00210e",
+            "on-tertiary-fixed": "#00210f",
+            "primary-container": "#4a7c59",
+            "surface-container-high": "#eae8e4",
+            "background": "#fbf9f5",
+            "secondary": "#a6392c",
+            "primary": "#316342",
+            "on-primary-fixed-variant": "#1e5031",
+            "on-tertiary-fixed-variant": "#1f5033",
+            "on-tertiary": "#ffffff",
+            "surface-variant": "#e4e2de",
+            "on-background": "#1b1c1a",
+            "surface-bright": "#fbf9f5",
+            "on-primary": "#ffffff",
+            "tertiary": "#336344",
+            "secondary-container": "#ff7c69",
+            "on-surface-variant": "#414942",
+            "surface-container": "#efeeea",
+            "error-container": "#ffdad6",
+            "tertiary-container": "#4b7c5b",
+            "surface-tint": "#376847",
+            "on-error": "#ffffff",
+            "secondary-fixed-dim": "#ffb4a8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-lg": "1.25rem",
+            "gutter": "0.75rem",
+            "space-xs": "0.25rem",
+            "margin": "1.25rem",
+            "space-xl": "1.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-lg": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex justify-center">
+<div class="w-full max-w-[390px] min-h-screen bg-surface flex flex-col relative pb-24">
+<!-- 1. TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface flex justify-between items-center w-full px-margin h-14">
+<div class="flex items-center gap-space-sm">
+<button aria-label="Retour" class="flex items-center justify-center min-h-[44px] min-w-[44px] -ml-2 rounded-full text-on-surface hover:bg-surface-container-low active:scale-95 transition-transform duration-150" data-icon="arrow_back" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-title-lg font-title-lg font-bold tracking-tight text-on-surface">Mes courses</h1>
+</div>
+<div class="w-11"></div>
+</header>
+<main class="flex-1 px-margin pt-space-sm flex flex-col gap-space-lg">
+<!-- 2. Carte résumé en haut -->
+<section class="bg-surface-container-lowest border border-surface-variant rounded-xl p-space-lg flex flex-col gap-space-md">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-space-xs">
+<h2 class="text-headline-md font-headline-md text-on-surface" id="summary-count">3 articles à acheter</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Pour : Gratin de courgettes et poulet</p>
+</div>
+<div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shrink-0" data-icon="shopping_basket">
+<span class="material-symbols-outlined">shopping_basket</span>
+</div>
+</div>
+<a class="inline-flex items-center gap-space-xs text-label-md font-label-md text-primary hover:underline min-h-[44px] self-start -my-2" href="Recettes.html">
+<span class="inline-flex items-center" data-icon="restaurant_menu">
+<span class="material-symbols-outlined text-[18px]">restaurant_menu</span>
+</span>
+<span>Retour aux recettes</span>
+</a>
+</section>
+<!-- 3. Section « À acheter » -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h3 class="text-title-md font-title-md text-on-surface">À acheter</h3>
+<span class="text-label-sm font-label-sm text-primary bg-primary-fixed px-2.5 py-1 rounded-full" id="to-buy-badge">3 restants</span>
+</div>
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl divide-y divide-surface-variant overflow-hidden" id="to-buy-list">
+<!-- Item 1 -->
+<div class="shopping-item flex items-center justify-between px-space-sm py-space-sm min-h-[56px]" data-name="Fromage râpé" data-qty="150" data-step="50" data-unit="g">
+<label class="flex items-center gap-space-sm flex-1 min-h-[44px] cursor-pointer">
+<span class="relative flex items-center justify-center w-11 h-11 shrink-0">
+<input class="item-checkbox peer sr-only" type="checkbox"/>
+<span class="w-6 h-6 rounded-lg border-2 border-outline-variant bg-surface-container-lowest peer-checked:bg-primary-container peer-checked:border-primary-container flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-on-primary text-[16px] opacity-0 peer-checked:opacity-100">check</span>
+</span>
+</span>
+<div class="flex flex-col">
+<span class="text-title-md font-title-md text-on-surface">Fromage râpé</span>
+<span class="item-qty-label text-body-sm font-body-sm text-on-surface-variant">150 g</span>
+</div>
+</label>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Diminuer la quantité" class="qty-minus min-h-[44px] min-w-[44px] rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+</button>
+<button aria-label="Augmenter la quantité" class="qty-plus min-h-[44px] min-w-[44px] rounded-lg flex items-center justify-center text-primary hover:bg-surface-container-low active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+<button aria-label="Supprimer l'article" class="delete-item min-h-[44px] min-w-[44px] rounded-lg flex items-center justify-center text-on-surface-variant hover:text-secondary hover:bg-secondary-fixed/40 active:scale-95 transition-transform" data-icon="delete" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="shopping-item flex items-center justify-between px-space-sm py-space-sm min-h-[56px]" data-name="Beurre" data-qty="20" data-step="10" data-unit="g">
+<label class="flex items-center gap-space-sm flex-1 min-h-[44px] cursor-pointer">
+<span class="relative flex items-center justify-center w-11 h-11 shrink-0">
+<input class="item-checkbox peer sr-only" type="checkbox"/>
+<span class="w-6 h-6 rounded-lg border-2 border-outline-variant bg-surface-container-lowest peer-checked:bg-primary-container peer-checked:border-primary-container flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-on-primary text-[16px] opacity-0 peer-checked:opacity-100">check</span>
+</span>
+</span>
+<div class="flex flex-col">
+<span class="text-title-md font-title-md text-on-surface">Beurre</span>
+<span class="item-qty-label text-body-sm font-body-sm text-on-surface-variant">20 g</span>
+</div>
+</label>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Diminuer la quantité" class="qty-minus min-h-[44px] min-w-[44px] rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+</button>
+<button aria-label="Augmenter la quantité" class="qty-plus min-h-[44px] min-w-[44px] rounded-lg flex items-center justify-center text-primary hover:bg-surface-container-low active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+<button aria-label="Supprimer l'article" class="delete-item min-h-[44px] min-w-[44px] rounded-lg flex items-center justify-center text-on-surface-variant hover:text-secondary hover:bg-secondary-fixed/40 active:scale-95 transition-transform" data-icon="delete" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="shopping-item flex items-center justify-between px-space-sm py-space-sm min-h-[56px]" data-name="Oignons" data-qty="2" data-step="1" data-unit="pièces">
+<label class="flex items-center gap-space-sm flex-1 min-h-[44px] cursor-pointer">
+<span class="relative flex items-center justify-center w-11 h-11 shrink-0">
+<input class="item-checkbox peer sr-only" type="checkbox"/>
+<span class="w-6 h-6 rounded-lg border-2 border-outline-variant bg-surface-container-lowest peer-checked:bg-primary-container peer-checked:border-primary-container flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-on-primary text-[16px] opacity-0 peer-checked:opacity-100">check</span>
+</span>
+</span>
+<div class="flex flex-col">
+<span class="text-title-md font-title-md text-on-surface">Oignons</span>
+<span class="item-qty-label text-body-sm font-body-sm text-on-surface-variant">2 pièces</span>
+</div>
+</label>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Diminuer la quantité" class="qty-minus min-h-[44px] min-w-[44px] rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+</button>
+<button aria-label="Augmenter la quantité" class="qty-plus min-h-[44px] min-w-[44px] rounded-lg flex items-center justify-center text-primary hover:bg-surface-container-low active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+<button aria-label="Supprimer l'article" class="delete-item min-h-[44px] min-w-[44px] rounded-lg flex items-center justify-center text-on-surface-variant hover:text-secondary hover:bg-secondary-fixed/40 active:scale-95 transition-transform" data-icon="delete" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Bouton secondaire « Ajouter manuellement » + champ de saisie inline discret -->
+<section class="flex flex-col gap-space-sm">
+<form class="flex items-center gap-space-sm" id="quick-add-form">
+<input class="flex-1 h-12 px-space-md bg-surface-container-lowest border border-surface-variant rounded-xl text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="quick-add-input" placeholder="Ex. : Huile d'olive — 1 bouteille" type="text"/>
+<button class="min-h-[48px] px-space-md bg-primary-fixed text-primary rounded-xl text-label-lg font-label-lg inline-flex items-center justify-center gap-space-xs hover:bg-primary-fixed-dim active:scale-95 transition-transform shrink-0" type="submit">
+<span class="inline-flex items-center" data-icon="add">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</span>
+<span>Ajouter</span>
+</button>
+</form>
+<button class="w-full min-h-[48px] bg-primary-fixed text-primary rounded-xl text-label-lg font-label-lg inline-flex items-center justify-center gap-space-sm hover:bg-primary-fixed-dim active:scale-95 transition-transform" id="toggle-manual-btn" type="button">
+<span class="inline-flex items-center" data-icon="edit_note">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+</span>
+<span>Ajouter manuellement</span>
+</button>
+</section>
+<!-- 5. Section « Ajoutés au panier » -->
+<section class="flex flex-col gap-space-sm">
+<h3 class="text-title-md font-title-md text-on-surface-variant">Ajoutés au panier</h3>
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl divide-y divide-surface-variant overflow-hidden" id="in-cart-list">
+<div class="cart-item flex items-center justify-between px-space-sm py-space-sm min-h-[56px]">
+<label class="flex items-center gap-space-sm flex-1 min-h-[44px] cursor-pointer">
+<span class="relative flex items-center justify-center w-11 h-11 shrink-0">
+<input checked="" class="cart-checkbox peer sr-only" type="checkbox"/>
+<span class="w-6 h-6 rounded-lg border-2 border-primary-container bg-primary-container flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-on-primary text-[16px]">check</span>
+</span>
+</span>
+<div class="flex flex-col">
+<span class="text-title-md font-title-md text-on-surface-variant line-through">Crème fraîche</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant line-through">20 cl</span>
+</div>
+</label>
+<button aria-label="Supprimer l'article" class="delete-cart-item min-h-[44px] min-w-[44px] rounded-lg flex items-center justify-center text-on-surface-variant hover:text-secondary hover:bg-secondary-fixed/40 active:scale-95 transition-transform" data-icon="delete" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</section>
+<!-- 6. Bouton primaire discret « Vider les articles ajoutés » + confirmation visuelle -->
+<section class="flex flex-col gap-space-xs">
+<button class="w-full min-h-[48px] bg-primary-container text-on-primary rounded-xl text-label-lg font-label-lg inline-flex items-center justify-center gap-space-sm hover:bg-primary active:scale-95 transition-transform" id="clear-cart-btn" type="button">
+<span class="inline-flex items-center" data-icon="check_circle">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</span>
+<span>Vider les articles ajoutés</span>
+</button>
+<p class="hidden text-center text-label-sm font-label-sm text-primary py-1" id="clear-feedback">
+          Articles ajoutés retirés de la liste
+        </p>
+</section>
+<!-- 7. Aperçu de l'état vide dans une carte dédiée -->
+<section class="bg-surface-container-low border border-surface-variant rounded-xl p-space-lg flex flex-col items-center text-center gap-space-sm">
+<div class="w-12 h-12 rounded-full bg-surface-container-lowest border border-surface-variant flex items-center justify-center text-on-surface-variant" data-icon="shopping_cart">
+<span class="material-symbols-outlined text-[24px]">shopping_cart</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<p class="text-title-md font-title-md text-on-surface">Votre liste est vide</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Ajoutez des ingrédients depuis vos recettes préférées.</p>
+</div>
+<a class="mt-1 min-h-[44px] px-space-lg bg-primary-fixed text-primary rounded-xl text-label-lg font-label-lg inline-flex items-center justify-center hover:bg-primary-fixed-dim active:scale-95 transition-transform" href="Recettes.html">
+          Voir les recettes
+        </a>
+</section>
+</main>
+<!-- 8. BottomNavBar -->
+<nav aria-label="Navigation principale" class="stitch-nav">
+<div class="stitch-nav-grid">
+<a class="stitch-nav-link" href="Accueil.html"><span class="material-symbols-outlined" aria-hidden="true">home</span><span>Accueil</span></a>
+<a class="stitch-nav-link" href="Frigo.html"><span class="material-symbols-outlined" aria-hidden="true">kitchen</span><span>Frigo</span></a>
+<a class="stitch-nav-add" href="Ajouter-un-produit.html" aria-label="Ajouter un produit"><span class="material-symbols-outlined" aria-hidden="true">add</span></a>
+<a class="stitch-nav-link" href="Recettes.html"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span><span>Recettes</span></a>
+<a class="stitch-nav-link" href="Liste-de-courses.html" aria-current="page"><span class="material-symbols-outlined" aria-hidden="true" style="font-variation-settings:'FILL' 1">shopping_basket</span><span>Courses</span></a>
+</div>
+</nav>
+</div>
+<script>
+    (function () {
+      const toBuyList = document.getElementById('to-buy-list');
+      const inCartList = document.getElementById('in-cart-list');
+      const summaryCount = document.getElementById('summary-count');
+      const toBuyBadge = document.getElementById('to-buy-badge');
+      const quickAddForm = document.getElementById('quick-add-form');
+      const quickAddInput = document.getElementById('quick-add-input');
+      const toggleManualBtn = document.getElementById('toggle-manual-btn');
+      const clearCartBtn = document.getElementById('clear-cart-btn');
+      const clearFeedback = document.getElementById('clear-feedback');
+
+      function updateCounts() {
+        const count = toBuyList.querySelectorAll('.shopping-item').length;
+        summaryCount.textContent = count <= 1 ? `${count} article à acheter` : `${count} articles à acheter`;
+        toBuyBadge.textContent = count <= 1 ? `${count} restant` : `${count} restants`;
+      }
+
+      toBuyList.addEventListener('click', (e) => {
+        const item = e.target.closest('.shopping-item');
+        if (!item) return;
+
+        if (e.target.closest('.qty-plus')) {
+          const step = Number(item.dataset.step || 1);
+          const next = Number(item.dataset.qty || 1) + step;
+          item.dataset.qty = next;
+          item.querySelector('.item-qty-label').textContent = `${next} ${item.dataset.unit || ''}`.trim();
+        } else if (e.target.closest('.qty-minus')) {
+          const step = Number(item.dataset.step || 1);
+          const current = Number(item.dataset.qty || 1);
+          const next = Math.max(step, current - step);
+          item.dataset.qty = next;
+          item.querySelector('.item-qty-label').textContent = `${next} ${item.dataset.unit || ''}`.trim();
+        } else if (e.target.closest('.delete-item')) {
+          item.remove();
+          updateCounts();
+        }
+      });
+
+      inCartList.addEventListener('click', (e) => {
+        const deleteBtn = e.target.closest('.delete-cart-item');
+        if (deleteBtn) {
+          deleteBtn.closest('.cart-item').remove();
+        }
+      });
+
+      toggleManualBtn.addEventListener('click', () => {
+        quickAddInput.focus();
+      });
+
+      quickAddForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = quickAddInput.value.trim();
+        if (!raw) return;
+
+        const parts = raw.split('—');
+        const name = parts[0].trim();
+        const qtyText = parts[1] ? parts[1].trim() : '1 unité';
+
+        const row = document.createElement('div');
+        row.className = 'shopping-item flex items-center justify-between px-space-sm py-space-sm min-h-[56px]';
+        row.dataset.name = name;
+        row.dataset.qty = '1';
+        row.dataset.unit = qtyText;
+        row.dataset.step = '1';
+        row.innerHTML = `
+          <label class="flex items-center gap-space-sm flex-1 min-h-[44px] cursor-pointer">
+            <span class="relative flex items-center justify-center w-11 h-11 shrink-0">
+              <input type="checkbox" class="item-checkbox peer sr-only">
+              <span class="w-6 h-6 rounded-lg border-2 border-outline-variant bg-surface-container-lowest peer-checked:bg-primary-container peer-checked:border-primary-container flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-on-primary text-[16px] opacity-0 peer-checked:opacity-100">check</span>
+              </span>
+            </span>
+            <div class="flex flex-col">
+              <span class="text-title-md font-title-md text-on-surface">${name}</span>
+              <span class="item-qty-label text-body-sm font-body-sm text-on-surface-variant">${qtyText}</span>
+            </div>
+          </label>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" aria-label="Diminuer la quantité" class="qty-minus min-h-[44px] min-w-[44px] rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-transform">
+              <span class="material-symbols-outlined text-[20px]">remove</span>
+            </button>
+            <button type="button" aria-label="Augmenter la quantité" class="qty-plus min-h-[44px] min-w-[44px] rounded-lg flex items-center justify-center text-primary hover:bg-surface-container-low active:scale-95 transition-transform">
+              <span class="material-symbols-outlined text-[20px]">add</span>
+            </button>
+            <button type="button" aria-label="Supprimer l'article" data-icon="delete" class="delete-item min-h-[44px] min-w-[44px] rounded-lg flex items-center justify-center text-on-surface-variant hover:text-secondary hover:bg-secondary-fixed/40 active:scale-95 transition-transform">
+              <span class="material-symbols-outlined text-[20px]">delete</span>
+            </button>
+          </div>
+        `;
+        toBuyList.appendChild(row);
+        quickAddInput.value = '';
+        updateCounts();
+      });
+
+      clearCartBtn.addEventListener('click', () => {
+        inCartList.innerHTML = '';
+        clearFeedback.classList.remove('hidden');
+        setTimeout(() => {
+          clearFeedback.classList.add('hidden');
+        }, 2500);
+      });
+    })();
+  </script>
+</body></html>

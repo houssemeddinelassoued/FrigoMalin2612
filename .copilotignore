@@ -1,8 +1,24 @@
-# Fichiers que Copilot ne doit pas lire ni indexer
+# .copilotignore — fichiers que Copilot ne doit ni lire ni indexer.
+# Syntaxe .gitignore. Aucune négation (!) : on ne réinclut jamais rien.
+# Ce fichier ne remplace ni .gitignore, ni une consigne, ni la revue humaine.
+
+# 1. Fichiers d'environnement et clés
+.env
+.env.*
+*.pem
+*.key
+secrets/
+
+# 2. Exports et données réelles d'utilisateurs
+exports/
+
+# 3. Fichiers lourds sans valeur pour l'IA
 dist/
 node_modules/
 coverage/
 playwright-report/
 test-results/
+package-lock.json
+design/stitch/*.html
+archives/
 *.pdf
-Archives/

@@ -17,6 +17,9 @@ dist-ssr
 .env.*
 exports/
 
+# Config MCP locale (référence ${STITCH_API_KEY} ; ne pas commiter par erreur une clé en clair)
+.mcp.json
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

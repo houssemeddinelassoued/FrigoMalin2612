@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recettes anti-gaspi — FrigoMalin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="navigation.css">
+  <style>
+    :root{font-family:"Plus Jakarta Sans",sans-serif;color:#1b1c1a;background:#fbf9f5;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0}button,a{font:inherit}button{cursor:pointer}
+    .screen{max-width:390px;min-height:100vh;margin:auto;padding:20px 20px 100px}
+    header{display:flex;align-items:center;gap:12px;margin:0 0 20px}
+    header a{display:grid;place-items:center;min-width:44px;min-height:44px;border-radius:50%;color:#316342;text-decoration:none}
+    h1{font-size:23px;margin:0}h2{font-size:18px;margin:0 0 10px}p{line-height:1.5;margin:6px 0}
+    .summary,.recipe,.empty{background:#fff;border:1px solid #e4e2de;border-radius:18px;padding:16px;margin-bottom:16px}
+    .summary{background:#f5f3ef}.summary strong{color:#316342}.muted{color:#555f58;font-size:14px}
+    .recipe h2{margin:0;font-size:18px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .badge{display:inline-block;border-radius:999px;background:#ffdad4;color:#862217;padding:6px 10px;font-size:12px;font-weight:600}
+    .badge.ok{background:#e1ffe5;color:#1e5031}.cta{display:block;width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;background:#4a7c59;color:#fff;font-weight:700}
+    .empty{text-align:center;background:#f5f3ef}.empty a{display:inline-block;padding:10px 16px;color:#316342}
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <header><a href="Accueil.html" aria-label="Retour à l’accueil">←</a><h1>Recettes anti-gaspi</h1></header>
+    <section class="summary" aria-label="Résumé de l’inventaire">
+      <strong>5 ingrédients disponibles</strong>
+      <p class="muted">Les produits à consommer bientôt sont prioritaires.</p>
+    </section>
+    <section aria-label="Recettes recommandées">
+      <article class="recipe">
+        <div class="row"><h2>Gratin de courgettes et poulet</h2><span class="muted">35 min</span></div>
+        <p><span class="badge">Utilise 2 ingrédients bientôt périmés</span></p>
+        <p class="muted">Courgettes, poulet, crème</p>
+        <span class="badge ok">Tout est disponible</span>
+        <button class="cta" type="button">Voir la recette</button>
+      </article>
+      <article class="recipe">
+        <div class="row"><h2>Omelette aux légumes</h2><span class="muted">15 min</span></div>
+        <p><span class="badge ok">Utilise 3 ingrédients disponibles</span></p>
+        <p class="muted">Œufs, poivrons, oignons</p>
+        <span class="badge ok">Tout est disponible</span>
+        <button class="cta" type="button">Voir la recette</button>
+      </article>
+      <article class="recipe">
+        <div class="row"><h2>Soupe de carottes</h2><span class="muted">25 min</span></div>
+        <p><span class="badge ok">Utilise 2 ingrédients</span></p>
+        <p class="muted">Carottes, pommes de terre</p>
+        <span class="muted">1 ingrédient manquant</span>
+        <button class="cta" type="button">Voir la recette</button>
+      </article>
+    </section>
+    <section class="empty" aria-label="Fin de la liste">
+      <p>Aucune autre recette disponible avec votre inventaire actuel.</p>
+      <a href="Frigo.html">Voir mon frigo</a>
+    </section>
+  </main>
+  <nav aria-label="Navigation principale" class="stitch-nav">
+    <div class="stitch-nav-grid">
+      <a class="stitch-nav-link" href="Accueil.html"><span class="material-symbols-outlined" aria-hidden="true">home</span><span>Accueil</span></a>
+      <a class="stitch-nav-link" href="Frigo.html"><span class="material-symbols-outlined" aria-hidden="true">kitchen</span><span>Frigo</span></a>
+      <a class="stitch-nav-add" href="Ajouter-un-produit.html" aria-label="Ajouter un produit"><span class="material-symbols-outlined" aria-hidden="true">add</span></a>
+      <a class="stitch-nav-link" href="Recettes.html" aria-current="page"><span class="material-symbols-outlined" aria-hidden="true" style="font-variation-settings:'FILL' 1">menu_book</span><span>Recettes</span></a>
+      <a class="stitch-nav-link" href="Liste-de-courses.html"><span class="material-symbols-outlined" aria-hidden="true">shopping_basket</span><span>Courses</span></a>
+    </div>
+  </nav>
+</body>
+</html>

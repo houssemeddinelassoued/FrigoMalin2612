@@ -1,9 +1,18 @@
 // Service worker FrigoMalin : l'application se recharge hors ligne.
 // Sans dépendance, et sans chemin figé : le scope vient de l'emplacement du fichier
-// (/frigomalin/ sur GitHub Pages, / en local).
-const CACHE = 'frigomalin-v1';
+// (/FrigoMalin2612/ sur GitHub Pages, / en local).
+// Changer la version lors d'une modification du service worker.
+const CACHE_PREFIX = `frigomalin-scope:${encodeURIComponent(self.registration.scope)}:v`;
+const CACHE = `${CACHE_PREFIX}3`;
 const BASE = new URL('./', self.location).pathname;
-const SHELL = [BASE, `${BASE}manifest.webmanifest`, `${BASE}favicon.svg`, `${BASE}icons/icon-192.png`, `${BASE}icons/icon-512.png`];
+const SHELL = [
+  `${BASE}manifest.webmanifest`,
+  `${BASE}favicon.svg`,
+  `${BASE}icons/apple-touch-icon.png`,
+  `${BASE}icons/icon-192.png`,
+  `${BASE}icons/icon-512.png`,
+  `${BASE}icons/icon-maskable-512.png`,
+];
 
 // Ajoute au précache les fichiers hashés (JS, CSS) que référence index.html.
 function assetsOf(html) {
@@ -17,14 +26,25 @@ function assetsOf(html) {
   return found;
 }
 
+async function fetchLocal(path) {
+  const response = await fetch(path, { cache: 'reload' });
+  const url = new URL(response.url);
+  if (!response.ok || url.origin !== self.location.origin || url.pathname !== path) {
+    throw new Error(`Impossible de précacher ${path}`);
+  }
+  return response;
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE);
-      const page = await fetch(BASE, { cache: 'reload' });
+      const page = await fetchLocal(BASE);
       const assets = assetsOf(await page.clone().text());
       await cache.put(BASE, page);
-      await cache.addAll([...SHELL.filter((path) => path !== BASE), ...assets]);
+      for (const path of new Set([...SHELL, ...assets])) {
+        await cache.put(path, await fetchLocal(path));
+      }
     })(),
   );
 });
@@ -32,10 +52,12 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
+      // Les anciens caches sans scope ne peuvent pas être attribués sûrement.
       for (const name of await caches.keys()) {
-        if (name !== CACHE) await caches.delete(name);
+        if (name.startsWith(CACHE_PREFIX) && /^\d+$/.test(name.slice(CACHE_PREFIX.length)) && name !== CACHE) {
+          await caches.delete(name);
+        }
       }
-      await self.clients.claim();
     })(),
   );
 });
@@ -43,26 +65,17 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
-  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (request.method !== 'GET' || url.origin !== self.location.origin || !url.pathname.startsWith(BASE)) return;
 
-  // Navigation : réseau d'abord (version à jour), page en cache si hors ligne.
-  if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).catch(() => caches.match(BASE)));
+  // Le routage par hash ne nécessite que la page d'accueil.
+  if (request.mode === 'navigate' && (url.pathname === BASE || url.pathname === `${BASE}index.html`)) {
+    event.respondWith(fetch(request).catch(async () => (await caches.open(CACHE)).match(BASE)));
     return;
   }
 
-  // Ressources de l'application : cache d'abord, puis réseau.
+  // Seules les ressources précachées sont servies depuis notre cache ; aucune
+  // réponse réseau supplémentaire (notamment une API) n'y est enregistrée.
   event.respondWith(
-    caches.match(request).then(
-      (cached) =>
-        cached ??
-        fetch(request).then((response) => {
-          if (response.ok && url.pathname.startsWith(BASE)) {
-            const copy = response.clone();
-            void caches.open(CACHE).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        }),
-    ),
+    caches.open(CACHE).then(async (cache) => (await cache.match(request, { ignoreVary: true })) ?? fetch(request)),
   );
 });

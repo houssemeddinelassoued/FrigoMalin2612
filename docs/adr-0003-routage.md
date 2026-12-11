@@ -1,6 +1,6 @@
 # ADR 0003 — Routage sur GitHub Pages
 
-**Statut : proposé**
+**Statut : validé**
 
 GitHub Pages ne réécrit pas les URL vers l’application.
 

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('ajoute, affiche puis supprime un produit de l’inventaire', async ({ page }) => {
-  await page.goto('/frigomalin/');
+  await page.goto('/FrigoMalin2612/');
 
   await expect(page.getByRole('heading', { name: 'Mon inventaire' })).toBeVisible();
 
