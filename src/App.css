@@ -262,3 +262,16 @@ select:focus-visible {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.offline-banner {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  background: var(--urgent-bg);
+  color: var(--urgent-ink);
+  border-bottom: 1px solid var(--urgent);
+}
